@@ -60,12 +60,39 @@ body {
   flex-wrap: wrap;
 }
 
-.categories span {
+.categories button {
+  border: none;
+  background: transparent;
+  padding: 8px 0;
   cursor: pointer;
+  color: #333;
+  font-size: 16px;
+}
+
+.categories button:hover,
+.categories .activeCategory {
+  color: #ff5a00;
+  font-weight: bold;
 }
 
 main {
   padding: 30px 8%;
+}
+
+.sortControl {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.sortControl select {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background: white;
+  cursor: pointer;
 }
 
 .products {
@@ -82,10 +109,16 @@ main {
   box-shadow: 0 2px 8px #ddd;
 }
 
-.emoji {
-  font-size: 65px;
-  padding: 15px;
+.productImage {
+  height: 180px;
   cursor: pointer;
+}
+
+.productImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
 }
 
 .product h3 {
@@ -158,10 +191,13 @@ main {
   cursor: pointer;
 }
 
-.bigEmoji {
-  font-size: 90px;
-  text-align: center;
-  margin: 20px;
+.bigImage {
+  display: block;
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin: 20px 0;
 }
 
 .cartItem {
@@ -178,6 +214,19 @@ main {
   border: none;
   padding: 8px;
   cursor: pointer;
+  border-radius: 5px;
+}
+
+.cartProduct {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cartProduct img {
+  width: 45px;
+  height: 45px;
+  object-fit: cover;
   border-radius: 5px;
 }
 

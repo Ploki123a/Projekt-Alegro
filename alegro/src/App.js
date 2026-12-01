@@ -7,21 +7,37 @@ function App() {
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState(null);
   const [showCart, setShowCart] = useState(false);
+  const [sortOrder, setSortOrder] = useState('default');
+  const [category, setCategory] = useState('Wszystkie');
 
   const products = [
-    { id: 1, name: 'Smartfon Samsung', price: 1299, emoji: '📱', description: 'Nowoczesny smartfon Samsung z dobrym aparatem i dużym ekranem.' },
-    { id: 2, name: 'Słuchawki bezprzewodowe', price: 199, emoji: '🎧', description: 'Wygodne słuchawki bezprzewodowe z wysoką jakością dźwięku.' },
-    { id: 3, name: 'Smartwatch', price: 249, emoji: '⌚', description: 'Inteligentny zegarek do codziennego użytku.' },
-    { id: 4, name: 'Laptop', price: 2499, emoji: '💻', description: 'Laptop idealny do nauki, pracy i rozrywki.' },
-    { id: 5, name: 'Aparat fotograficzny', price: 899, emoji: '📷', description: 'Aparat do robienia zdjęć w wysokiej jakości.' },
-    { id: 6, name: 'Konsola do gier', price: 1799, emoji: '🎮', description: 'Konsola do grania w ulubione gry.' },
-    { id: 7, name: 'Klawiatura gamingowa', price: 159, emoji: '⌨️', description: 'Klawiatura dla graczy z podświetleniem.' },
-    { id: 8, name: 'Głośnik Bluetooth', price: 129, emoji: '🔊', description: 'Przenośny głośnik z dobrym brzmieniem.' }
+    { id: 1, name: 'Smartfon Samsung', price: 1299, category: 'Elektronika', image: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80', description: 'Nowoczesny smartfon Samsung z dobrym aparatem i dużym ekranem.' },
+    { id: 2, name: 'Słuchawki bezprzewodowe', price: 199, category: 'Elektronika', image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80', description: 'Wygodne słuchawki bezprzewodowe z wysoką jakością dźwięku.' },
+    { id: 3, name: 'Smartwatch', price: 249, category: 'Elektronika', image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80', description: 'Inteligentny zegarek do codziennego użytku.' },
+    { id: 4, name: 'Laptop', price: 2499, category: 'Elektronika', image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=600&q=80', description: 'Laptop idealny do nauki, pracy i rozrywki.' },
+    { id: 5, name: 'Aparat fotograficzny', price: 899, category: 'Elektronika', image: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=600&q=80', description: 'Aparat do robienia zdjęć w wysokiej jakości.' },
+    { id: 6, name: 'Konsola do gier', price: 1799, category: 'Elektronika', image: 'https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=600&q=80', description: 'Konsola do grania w ulubione gry.' },
+    { id: 7, name: 'Klawiatura gamingowa', price: 159, category: 'Elektronika', image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=600&q=80', description: 'Klawiatura dla graczy z podświetleniem.' },
+    { id: 8, name: 'Głośnik Bluetooth', price: 129, category: 'Elektronika', image: 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=600&q=80', description: 'Przenośny głośnik z dobrym brzmieniem.' },
+    { id: 9, name: 'Sportowa kurtka', price: 189, category: 'Moda', image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=80', description: 'Lekka kurtka na codzienne stylizacje i aktywności.' },
+    { id: 10, name: 'Lampa stojąca', price: 349, category: 'Dom i ogród', image: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=600&q=80', description: 'Nowoczesna lampa do salonu i sypialni.' },
+    { id: 11, name: 'Rower miejski', price: 1299, category: 'Sport', image: 'https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=600&q=80', description: 'Lekki rower idealny do codziennych przejażdżek.' },
+    { id: 12, name: 'Blender', price: 299, category: 'Supermarket', image: 'https://images.unsplash.com/photo-1570197788417-0e82375c9371?auto=format&fit=crop&w=600&q=80', description: 'Wydajny blender do koktajli i codziennego gotowania.' }
   ];
 
-  const filteredProducts = products.filter(product =>
-    product.name.toLowerCase().includes(query.toLowerCase())
-  );
+  const filteredProducts = products
+    .filter(product => {
+      const matchesSearch = product.name.toLowerCase().includes(query.toLowerCase());
+      const matchesCategory = category === 'Wszystkie' || product.category === category;
+      return matchesSearch && matchesCategory;
+    })
+    .sort((a, b) => {
+      if (sortOrder === 'asc') return a.price - b.price;
+      if (sortOrder === 'desc') return b.price - a.price;
+      if (sortOrder === 'nameAsc') return a.name.localeCompare(b.name, 'pl');
+      if (sortOrder === 'nameDesc') return b.name.localeCompare(a.name, 'pl');
+      return a.id - b.id;
+    });
 
   function addToCart(product) {
     setCart([...cart, product]);
@@ -48,6 +64,7 @@ function App() {
           setSearch('');
           setShowCart(false);
           setSelected(null);
+          setCategory('Wszystkie');
         }}>allegro</h1>
 
         <form className="search" onSubmit={handleSearch}>
@@ -68,15 +85,45 @@ function App() {
       </header>
 
       <nav className="categories">
-        <span>Elektronika</span>
-        <span>Moda</span>
-        <span>Dom i ogród</span>
-        <span>Sport</span>
-        <span>Supermarket</span>
+        {['Wszystkie', 'Elektronika', 'Moda', 'Dom i ogród', 'Sport', 'Supermarket'].map(name => (
+          <button
+            key={name}
+            className={category === name ? 'activeCategory' : ''}
+            onClick={() => {
+              setCategory(name);
+              setQuery('');
+              setSearch('');
+              setShowCart(false);
+              setSelected(null);
+            }}
+          >
+            {name}
+          </button>
+        ))}
       </nav>
 
       <main>
-        <h2>{query ? `Wyniki wyszukiwania: ${query}` : 'Polecane produkty'}</h2>
+        <h2>
+          {query
+            ? `Wyniki wyszukiwania: ${query}`
+            : category !== 'Wszystkie'
+              ? category
+              : 'Polecane produkty'}
+        </h2>
+        <div className="sortControl">
+          <label htmlFor="priceSort">Sortuj:</label>
+          <select
+            id="priceSort"
+            value={sortOrder}
+            onChange={e => setSortOrder(e.target.value)}
+          >
+            <option value="default">Domyślnie</option>
+            <option value="asc">Cena: od najniższej</option>
+            <option value="desc">Cena: od najwyższej</option>
+            <option value="nameAsc">Nazwa: A–Z</option>
+            <option value="nameDesc">Nazwa: Z–A</option>
+          </select>
+        </div>
 
         {filteredProducts.length === 0 ? (
           <p>Nie znaleziono produktów.</p>
@@ -85,10 +132,10 @@ function App() {
             {filteredProducts.map(product => (
               <div className="product" key={product.id}>
                 <div
-                  className="emoji"
+                  className="productImage"
                   onClick={() => setSelected(product)}
                 >
-                  {product.emoji}
+                  <img src={product.image} alt={product.name} />
                 </div>
 
                 <h3 onClick={() => setSelected(product)}>
@@ -128,7 +175,10 @@ function App() {
               <>
                 {cart.map((product, index) => (
                   <div className="cartItem" key={index}>
-                    <span>{product.emoji} {product.name}</span>
+                    <span className="cartProduct">
+                      <img src={product.image} alt="" />
+                      {product.name}
+                    </span>
                     <strong>{product.price} zł</strong>
                     <button onClick={() => removeFromCart(index)}>
                       Usuń
@@ -150,7 +200,7 @@ function App() {
               ✕
             </button>
 
-            <div className="bigEmoji">{selected.emoji}</div>
+            <img className="bigImage" src={selected.image} alt={selected.name} />
             <h2>{selected.name}</h2>
             <p>{selected.description}</p>
             <h2>{selected.price} zł</h2>
